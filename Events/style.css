@@ -1,0 +1,39 @@
+* {
+    background-color: black;
+
+}
+
+.EventHading {
+    font-size: xx-large;
+    color: white;
+    margin-top: 50px;
+}
+
+.Event {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+
+    margin-bottom: 3%;
+    margin-top: 20px;
+}
+
+
+.buttons {
+    padding: 1%;
+    margin-right: 30px;
+    border-radius: 30px;
+    color: black;
+    font-size: large;
+    font-weight: bold;
+    background-color: yellow;
+
+}
+
+.buttons:hover {
+    border: 10px;
+    background-color: blue;
+    color: white;
+    cursor: pointer;
+}

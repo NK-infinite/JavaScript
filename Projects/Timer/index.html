@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timer</title>
+</head>
+
+<style>
+    body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        background-color: black;
+    }
+
+    section {
+        display: grid;
+        padding: 50px;
+        border: 3px solid;
+        background-color: blue;
+        border-radius: 20px;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .time {
+        color: white;
+        display: flex;
+        font-size: x-large;
+        text-align: center;
+        justify-content: center;
+    }
+
+    button {
+        border-style: solid;
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    .note {
+        margin-top: 10px;
+        color: white;
+    }
+</style>
+
+<body style="background-color: black;">
+    <section>
+        <p class="time"></p>
+        <div>
+            <button class="Start">Start</button>
+            <button class="reset">Reset</button>
+            <button class="stop">Stop</button>
+          
+        </div>
+        <div class="note"></div>
+    </section>
+
+    <script>
+        const countdownElement = document.querySelector('.time');
+        const noteElement = document.querySelector('.note');
+        const resetValueElemnt = document.querySelector('.resetValue')
+
+        let StartCount = 0;
+
+        const startTimer = () => {
+
+            runingtime = setInterval(() => {
+                StartCount++;
+                countdownElement.innerText = StartCount;
+            }, 1000);
+        }
+
+        const stoptimer = () => {
+
+            clearInterval(runingtime);
+            noteElement.innerHTML = `Timer Stop Time is ${StartCount}`;
+
+        }
+
+        const resertimer = () => {
+
+            noteElement.innerHTML = `Timer Reset Time is ${StartCount}`;
+            StartCount = 0;
+            countdownElement.innerText = StartCount;
+
+        }
+
+
+
+
+
+
+     
+
+
+
+   
+        document
+            .querySelector('.Start')
+            .addEventListener('click', startTimer);
+
+
+
+        document
+            .querySelector('.reset')
+            .addEventListener('click', resertimer);
+
+
+        document
+            .querySelector('.stop')
+            .addEventListener('click', stoptimer);
+
+
+     
+    </script>
+</body>
+
+</html>

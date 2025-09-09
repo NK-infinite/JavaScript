@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div>
+        <!-- Inline Event -->
+
+        <div class="EventHading">Inline Event</div>
+        <div class="Event">
+            <Button onClick="alert('onclick Event')" class="buttons">Greeting</Button>
+            <Button  ondblclick="alert('ondblclick Event')" class="buttons">Greeting Again</Button>
+            <Button  onmousedown="alert('onmousedown Event')" class="buttons">Greeting Again</Button>
+        </div>
+
+
+        <!-- Dom Event -->
+
+        <div class="EventHading">Dom Event</div>
+        <div class="Event">
+            <Button id="Dombtn1" class="buttons">Greeting</Button>
+            <Button id="Dombtn2" class="buttons">Greeting Again</Button>
+        </div>
+
+        <!-- AddEventListener -->
+
+        <div class="EventHading">AddEventListener Event</div>
+        <div class="Event">
+            <Button id="AddEventbtn1" class="buttons">Greeting</Button>
+            <Button id="AddEventbtn2" class="buttons">Greeting Again</Button>
+        </div>
+
+
+    </div>
+
+</body>
+<script>
+    document.getElementById("Dombtn1").onClick =()=> {
+        alert('onclick Event')
+    }
+
+    document.getElementById('Dombtn2').onmouseenter = ()=>{
+        alert('onmouseenter')
+    }
+
+
+   document.getElementById('AddEventbtn1').addEventListener("click" , ()=> {
+    alert("addEventListener in Click")
+   })
+
+   document.getElementById('AddEventbtn2').addEventListener("mouseenter", ()=>{
+      alert("addEventListener in mouseenters")
+   })
+</script>
+</html>
+
+<!-- 
+Inline  Event  
+
+Event               Occurs When
+onchange	   An HTML element has been changed
+onclick        The user clicks an HTML element
+onmouseover	   The user moves the mouse over an HTML element
+onmouseout	   The user moves the mouse away from an HTML element
+onkeydown	   The user pushes a keyboard key
+onload	       The browser has finished loading the page
+
+Dom Event 
+
+https://www.w3schools.com/jsref/dom_obj_event.asp
+
+
+
+
+Common Types of Events
+
+Mouse Events
+
+onclick → jab button ya element pe click ho
+ondblclick → double click hone pe
+onmouseover → mouse element pe jata hai
+onmouseout → mouse element se bahar jata hai
+
+Keyboard Events
+
+onkeydown → jab key press hoti hai
+onkeyup → jab key release hoti hai
+onkeypress → jab key dabayi jati hai
+
+Form Events
+
+onsubmit → form submit hone pe
+onchange → input value change hone pe
+onfocus → input pe focus aane pe
+onblur → input se focus hatne pe
+
+Window Events
+
+onload → page load hone pe
+onresize → window resize hone pe
+onscroll → page scroll hone pe
+
+-->

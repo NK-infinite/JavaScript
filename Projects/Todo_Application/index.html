@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo</title>
+</head>
+<style>
+    .center-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+         flex-direction: column; 
+    }
+
+    input {
+        padding: 9px;
+        border-radius: 5px;
+    }
+    
+    .todo-list-elem {
+        color: white;
+        margin-top: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 250px;
+    }
+    .Buttons {
+        padding: 10px;
+        border-style: solid;
+        border-radius: 15px;
+        margin: 20px;
+
+    }
+    .main_todo_div{
+         width: 100%;
+        display: flex;
+        justify-content: space-between;
+        grid-template-columns: 1fr;
+       
+        height: auto;
+    }
+</style>
+
+<body style="background-color: black;">
+
+    <div class="center-container">
+        <div>Todo App</div>
+
+        <div style="display: flex; flex-direction: row; align-items: center;">
+            <input type="text" id="inputdata">
+            <button id="btn" class="Buttons">Add Todo</button>
+        </div>
+
+        <section class="todo-list-elem"></section>
+
+    </div>
+    <script>
+        const maintodolist = document.querySelector('.todo-list-elem');
+        const inputdata = document.getElementById('inputdata')
+        
+        const GETDATA= ()=> {
+            return JSON.parse(localStorage.getItem('ToDodata'));
+        }
+        
+        let localTodoList = GETDATA () || [];
+
+        const addtotolist = (e) => {
+            
+            const todoListValue = inputdata.value.trim();
+            
+            localTodoList.push(todoListValue);
+            console.log(localTodoList);
+            
+            localStorage.setItem( "ToDodata" , JSON.stringify(localTodoList));
+         
+            const divElement = document.createElement('div')
+            divElement.classList.add("main_todo_div")
+            divElement.innerHTML = `<li>${inputdata.value}</li> <button class="deleteBtn">Delete</button>`
+            maintodolist.append(divElement)
+            console.log(divElement);
+            
+        }
+        
+        document.querySelector('.Buttons').addEventListener("click", (e) => {
+            addtotolist(e)
+
+        })
+    </script>
+
+</body>
+
+</html>

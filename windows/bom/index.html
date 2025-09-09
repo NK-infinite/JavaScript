@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+  <body>
+    <h1>JS Window Obj</h1>
+
+
+    <button
+      onclick="window.open('https://portfolio-xi-ten-dat6htivsj.vercel.app/', '_blank')"
+    >
+      Navigate
+    </button>
+
+    <h1>JavaScript History Object</h1>
+    <button onclick="history.back()">Go Back</button>
+    <button onclick="history.forward()">Go Forward</button>
+    <button onclick="history.go(-1)">Move Backward or forward</button>
+
+    <h1>JavaScript Location Object</h1>
+    <button onclick="location.reload()">Reload the Page</button>
+    <button
+      onclick="window.location.replace('https://portfolio-xi-ten-dat6htivsj.vercel.app//')"
+    >
+      Navigate Page using replace
+    </button>
+    <button onclick="location.assign('https:/vercel.com/')">
+      Navigate Page with Assign
+    </button>
+
+    <h1>JavaScript Screen Object</h1>
+    <p>We will see in console.</p>
+
+    <script>
+      window.alert("welcome to the js course ");
+    </script>
+  </body>
+</html>

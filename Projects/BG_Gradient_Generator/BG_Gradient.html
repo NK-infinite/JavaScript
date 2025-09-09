@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BG_Gradient</title>
+</head>
+<style>
+    .center-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .text {
+        background-color: chocolate;
+        padding: 10px;
+        margin: 10px;
+        border-radius: 20px;
+    }
+
+    .copycode2 {
+        transform: 12px;
+        border: 20px;
+        border-color: black;
+        border-radius: 10px;
+        padding: 15px;
+        margin: 10px;
+        background-color: aliceblue;
+    }
+
+    .Buttons {
+        padding: 10px;
+        border-style: solid;
+        border-radius: 15px;
+
+    }
+</style>
+
+<body>
+
+    <div class="center-container">
+        <div style="display: flex; flex-direction: column; align-items: center;">
+            <div>
+                <button class="Buttons" id="mybutton1">Left </button>
+                <button class="Buttons" id="mybutton2">Right</button>
+            </div>
+            <br>
+            <a class="text  ">Copy Your Code Hare</a>
+
+            <div id="copycode" class="copycode2"></div>
+        </div>
+    </div>
+
+
+    <script>
+        let btn1 = document.getElementById("mybutton1")
+        let btn2 = document.getElementById("mybutton2")
+        let copydiv = document.getElementById('copycode')
+
+        const Haxvalue = () => {
+            let HAXColor = "0123456789abcdef";
+            let color = "#";
+
+            for (let i = 0; i < 6; i++) {
+                color = color + HAXColor[Math.floor(Math.random() * 16)]
+            }
+            return color;
+        }
+
+
+        const handelbutton1 = () => {
+            rgb1 = Haxvalue()
+
+            btn1.innerHTML = rgb1
+            document.btn1.style.backgroundImage=rgb2;
+            console.log(rgb1);
+            `linear-gradient(to right top ,${rgb1} , ${rgb2}   ,#444)`;
+            copydiv.innerHTML = `background-image: linear-gradient(to right top,  ${rgb1} , ${rgb2} ,#444);`
+        }
+
+        const handelbutton2 = () => {
+            
+            rgb2 = Haxvalue();
+            btn2.innerHTML = rgb2
+            console.log(rgb2);
+            document.body.style.backgroundImage =
+                `linear-gradient(to left bottom  , #444,${rgb2} ,${rgb1} )`;
+            copydiv.innerHTML = `background-image: linear-gradient(to left bottom, #444 ,${rgb1} ,${rgb2});`
+
+
+        }
+
+        btn1.addEventListener("click", handelbutton1)
+        btn2.addEventListener("click", handelbutton2)
+    </script>
+</body>
+
+</html>
